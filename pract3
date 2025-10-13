@@ -1,0 +1,128 @@
+# myList = []
+# myList = ["Mike", "Acosta", "Esteron"]
+# myList = ["Mike", 90.50, "Emerson", 80.20, "Naniong", 80.20]
+# print(myList[1])
+# print(myList[:5])
+# print(myList[::-1])
+# myList[0] = "Michael"
+# #myList[:2] = "James"
+# print(myList)
+# myList.append("Berbon")
+# myList.insert(0, "Pico")
+# print(myList)
+
+
+# myList.pop(0) #using index
+# myList.remove("Naniong") #usong value
+# print(myList)
+
+# for x in myList:
+#     print(f"{x}", end=" ")
+
+# print()
+# for x in range(len(myList)):
+#     print(f"{myList[x]}", end=" ")
+
+
+
+# print()
+# srtList = ["Name 2", "Name 1", "Name 3"]
+
+# srtList.sort()
+# print(srtList)
+# srtList.reverse()
+# print(srtList)
+
+
+"""print("\n")
+myList = [[1, 4, 10, 2],[5, 1, 11, 6]]
+print(myList[0][2])
+
+for x in range(len(myList)): 
+    print(f"Row {x}")
+    myList[x].sort()
+    myList[x].reverse()
+    for y in range (len(myList[x])): 
+        print(f"{myList[x][y]}", end=" ")
+    print()
+"""
+
+
+'''Row = input("Row: ")
+Col = input("Col: ")
+
+myLisrt = [[],[]]
+for x in range(int(Row)):
+    print(f"Row {x+1}")
+
+    for y in range(int(Col)):
+        print(f"Enter Score {y+1}: ")
+        num = float(input())
+        myLisrt.append(num)
+'''
+'''
+nestedlist = []
+Row = int(input("Row: "))
+Col = int(input("Col: "))
+
+for x in range(Row):
+    print(f"Row {x+1}")
+    innerList = []
+
+    for y in range(Col):
+        print(f"Enter Score {y+1}: ")
+        score = float(input())
+        innerList.append(score)
+    nestedlist.append(innerList)
+
+#output
+for x in range(len(nestedlist)):
+    for y in range(len(nestedlist[x])):
+        print(nestedlist[x][y], end=" ")
+    print()
+
+
+num = int(input("Search: "))
+for x in range(len(nestedlist)):
+    for y in range(len(nestedlist[x])):
+        if(nestedlist[x][y]) == num:
+            print(f"Found at Row {x+1} and Col {y+1}")
+'''
+
+
+
+'''myTuple = ()
+myTuple = ("Mike", "Esteron", "Acosta")
+TupleList = list(myTuple)
+
+TupleList[0] = "Michael"
+TupleList.append("Naniong")
+TupleList.pop()
+myTupleList = tuple(TupleList)
+print(myTupleList)
+'''
+
+
+
+Dictionary = {}
+myDict = {"id":"UR-0551", "name":"Make Acosta", "salary":15000.00}
+print(myDict["name"])
+myDict["name"] = "James Luzan"
+print(myDict["name"])
+myDict["age"] = 69
+
+print(myDict.keys())
+print(myDict.values())
+
+
+for x,y in myDict.items():
+    print(f"Key: {x}, Value: {y}", end=" ")
+
+
+print("\n\n")
+
+nameDict = {}
+for x in range(2):
+    nameDict[x] = input("Name: ")
+
+print(nameDict)
