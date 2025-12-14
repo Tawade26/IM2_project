@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='dataTables.min.css') }}" />
+    <script src="{{url_for('static', filename='jquery.js')}}"></script>
+    <script src="{{url_for('static', filename='dataTables.min.js')}}"></script>
+    <script src="{{url_for('static', filename='sweetalert2@11.js')}}"></script>
+</head>
+<body>
+
+
+    <form action="{{url_for('insert')}}" method="POST">
+        Name <input type="text" name="name">
+        Department <input type="text" name="dept">
+        Sex
+        <br>
+        <input type="radio" name="gender" value="male"> Male
+        <input type="radio" name="gender" value="female"> Female
+        <input type="submit" name="submit" value="Add Record">
+    </form>
+    
+</body>
+</html>

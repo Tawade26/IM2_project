@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='dataTables.min.css') }}" />
+    <script src="{{url_for('static', filename='jquery.js')}}"></script>
+    <script src="{{url_for('static', filename='dataTables.min.js')}}"></script>
+    <script src="{{url_for('static', filename='sweetalert2@11.js')}}"></script>
+</head>
+<body>
+
+
+    <form action="{{url_for('edit', student_id=data['student_id'])}}" method="POST">
+        ID <input type="text" name="id" value="{{data['student_id']}}" readonly>
+        Name <input type="text" name="name" value="{{data['name']}}">
+        Department <input type="text" name="dept" value="{{data['department']}}">
+        Sex
+        <br>
+        {% if data['sex'] == 'male' %}
+            <input type="radio" name="gender" value="male" checked> Male
+            <input type="radio" name="gender" value="female"> Female
+        {% else %}
+            <input type="radio" name="gender" value="male"> Male
+            <input type="radio" name="gender" value="female" checked> Female
+        {% endif %}
+        <input type="submit" name="submit" value="Edit Record">
+    </form>
+    
+</body>
+</html>

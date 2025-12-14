@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="{{url_for('static', filename='bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{url_for('static', filename='dataTables.min.css') }}" />
+    <script src="{{url_for('static', filename='jquery.js')}}"></script>
+    <script src="{{url_for('static', filename='dataTables.min.js')}}"></script>
+    <script src="{{url_for('static', filename='sweetalert2@11.js')}}"></script>
+    <style>
+        body {
+            background-color: #e9ecef;
+        }
+        .card {
+            background-color: white !important;
+        }
+        .bg-dark-blue {
+            background-color: #003d7a !important;
+        }
+        .btn-dark-blue {
+            background-color: #003d7a;
+            border-color: #003d7a;
+            color: white;
+        }
+        .btn-dark-blue:hover {
+            background-color: #002d5a;
+            border-color: #002d5a;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Student Management</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{url_for('index')}}">View List</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header bg-dark-blue text-white">
+                        <h4 class="mb-0 text-center">Edit Record</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="{{url_for('edit', student_id=data['student_id'])}}" method="POST">
+                            <div class="form-group mb-3">
+                                <label for="id" class="form-label">Student ID</label>
+                                <input type="text" class="form-control" id="id" name="id" value="{{data['student_id']}}" readonly>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" name="name" value="{{data['name']}}" placeholder="Enter student name" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="dept" class="form-label">Department</label>
+                                <select class="form-control" id="dept" name="dept" required>
+                                    <option value="">Select Department</option>
+                                    <option value="BSIT" {% if data['department'] == 'BSIT' %}selected{% endif %}>BSIT</option>
+                                    <option value="BSCE" {% if data['department'] == 'BSCE' %}selected{% endif %}>BSCE</option>
+                                    <option value="BSED" {% if data['department'] == 'BSED' %}selected{% endif %}>BSED</option>
+                                    <option value="BSA" {% if data['department'] == 'BSA' %}selected{% endif %}>BSA</option>
+                                    <option value="BSN" {% if data['department'] == 'BSN' %}selected{% endif %}>BSN</option>
+                                </select>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label">Sex</label>
+                                <div class="mt-2">
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="male" value="Male" {% if data['sex']|lower == 'male' %}checked{% endif %} required>
+                                        <label class="form-check-label" for="male">Male</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="gender" id="female" value="Female" {% if data['sex']|lower == 'female' %}checked{% endif %} required>
+                                        <label class="form-check-label" for="female">Female</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-dark-blue btn-lg" name="submit">Update Record</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
